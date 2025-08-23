@@ -1,4 +1,4 @@
-
+import {cart} from '../data/cart.js';
 let productsHTML = '';
 
 products.forEach((product) => {
@@ -41,7 +41,7 @@ products.forEach((product) => {
           </div>    
           <div class="product-spacer"></div>
 
-          <div class="added-to-cart">
+          <div class="added-to-cart js-cart-popup-${product.id}">
             <img src="images/icons/checkmark.png">
             Added
           </div>
@@ -64,6 +64,7 @@ document.querySelectorAll('.js-add-to-cart').forEach((button) => {
     let matchingItem;
 
     cart.forEach((item) => {
+
       if (productId === item.productId) {
         matchingItem = item;
       }
@@ -91,8 +92,15 @@ document.querySelectorAll('.js-add-to-cart').forEach((button) => {
         document.querySelector('.js-cart-quantity')
         .innerHTML = '99+';}
       console.log(cartQuantity);
-  });
 
-  
+      const addedMessage = document.querySelector(
+        `.js-cart-popup-${productId}`);
+      
+      addedMessage.classList.add('cart-popup');
+
+      setTimeout(() => {
+      addedMessage.classList.remove('cart-popup');
+      }, 2000);
+  });
 });
 

@@ -15,6 +15,35 @@ const products = [
     ]
   },
   {
+    id: "69420",
+    image: "images/products/backpack.jpg",
+    name: "Black Bag of Pack",
+    rating: {
+      stars: 3.5,
+      count: 1519
+    },
+    priceCents: 3599,
+    keywords: [
+      "bag",
+      "sports",
+      "travel"
+    ]
+  },
+  {
+    id: "420",
+    image: "images/products/umbrella.jpg",
+    name: "Itachi's umberlla",
+    rating: {
+      stars: 5,
+      count: 13
+    },
+    priceCents: 5000,
+    keywords: [
+      "apparel",
+      "mens"
+    ]
+  },
+  {
     id: "15b6fc6f-327a-4ec4-896f-486349e85a3d",
     image: "images/products/intermediate-composite-basketball.jpg",
     name: "Intermediate Size Basketball",
