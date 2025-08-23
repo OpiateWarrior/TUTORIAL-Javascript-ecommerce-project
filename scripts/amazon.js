@@ -1,4 +1,4 @@
-import {cart} from '../data/cart.js';
+import {cart, addToCart} from '../data/cart.js';
 import {products} from '../data/products.js';
 let productsHTML = '';
 
@@ -53,55 +53,44 @@ products.forEach((product) => {
         </div>
   `;
 });
-//console.log(productsHTML);
 
 document.querySelector('.js-products-grid').
 innerHTML = productsHTML;
 
+function updateCartQuantity () {
+  let cartQuantity = 0;
+
+    cart.forEach((cartItem) => {cartQuantity += cartItem.quantity;});
+
+    if (cartQuantity <= 99) {
+        document.querySelector('.js-cart-quantity').
+        innerHTML = cartQuantity;}
+    else {
+        document.querySelector('.js-cart-quantity').
+        innerHTML = '99+';}
+    //Handler for big numbers.
+}
+
+function cartPopup (productId) {
+
+  const addedMessage = document.querySelector(`.js-cart-popup-${productId}`);
+        addedMessage.classList.add('cart-popup');
+        //adds class to js-cart-popup that has opacity =/= 0.
+
+        setTimeout(() => {
+        addedMessage.classList.remove('cart-popup');
+        }, 2000);
+        //removes abovementioned class after 2 seconds.
+}
+/*Add to cart button event listener*/
 document.querySelectorAll('.js-add-to-cart').forEach((button) => {
   button.addEventListener('click', () => {
     const productId = button.dataset.productId;
 
-    let matchingItem;
+      addToCart(productId);
+      cartPopup(productId);
+      updateCartQuantity();
 
-    cart.forEach((item) => {
-
-      if (productId === item.productId) {
-        matchingItem = item;
-      }
-      })
-
-      if (matchingItem) {
-        matchingItem.quantity = matchingItem.quantity + Number(document.querySelector(`.js-quantity-selector-${productId}`).value);
-      }
-      else {
-        cart.push({
-        productId: productId,
-        quantity: Number(document.querySelector(`.js-quantity-selector-${productId}`).value)
-      })}
-
-      let cartQuantity = 0;
-
-      cart.forEach((item) => {
-        cartQuantity += item.quantity;
-      });
-
-      if (cartQuantity <= 99) {
-      document.querySelector('.js-cart-quantity')
-        .innerHTML = cartQuantity;}
-      else {
-        document.querySelector('.js-cart-quantity')
-        .innerHTML = '99+';}
-      console.log(cartQuantity);
-
-      const addedMessage = document.querySelector(
-        `.js-cart-popup-${productId}`);
-      
-      addedMessage.classList.add('cart-popup');
-
-      setTimeout(() => {
-      addedMessage.classList.remove('cart-popup');
-      }, 2000);
   });
 });
 
